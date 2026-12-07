@@ -18,7 +18,7 @@ body{
   min-height:100vh;
   color:#3d2819;
   background:
-    linear-gradient(rgba(42,24,12,.72),rgba(42,24,12,.78)),
+    linear-gradient(rgba(42,24,12,.74),rgba(42,24,12,.80)),
     url("https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1800&q=85")
     center/cover fixed;
 }
@@ -44,27 +44,43 @@ body{
   opacity:.95;
 }
 
-/* Developer & Visitor Counter */
+/* Developer, Visitor Counter & Baca Saya */
 .meta-info{
   display:flex;
   justify-content:center;
   align-items:center;
-  gap:15px;
+  gap:10px;
   flex-wrap:wrap;
-  margin-top:12px;
+  margin-top:14px;
   font-size:13px;
   font-weight:bold;
-  letter-spacing:0.5px;
+  letter-spacing:0.4px;
 }
 
-.developer, .visitor-counter{
-  display:flex;
+.developer, .visitor-counter, .readme-btn{
+  display:inline-flex;
   align-items:center;
   gap:8px;
-  background:rgba(0,0,0,0.25);
+  background:rgba(0,0,0,0.26);
+  color:white;
   padding:6px 14px;
   border-radius:20px;
-  border:1px solid rgba(255,255,255,0.2);
+  border:1px solid rgba(255,255,255,0.24);
+  font-size:13px;
+  font-weight:bold;
+}
+
+.readme-btn{
+  background:rgba(255,255,255,0.16);
+  cursor:pointer;
+  box-shadow:none;
+  transition:.2s;
+}
+
+.readme-btn:hover{
+  background:rgba(255,255,255,0.28);
+  transform:translateY(-1px);
+  opacity:1;
 }
 
 .dev-dot{
@@ -175,6 +191,9 @@ body{
   height:34px;
   border-radius:50%;
   cursor:pointer;
+  padding:0;
+  font-size:18px;
+  line-height:34px;
 }
 
 /* ===== FORM ===== */
@@ -186,6 +205,7 @@ input,select,textarea{
   margin:7px 0 12px;
   font-size:15px;
   background:white;
+  color:#3d2819;
 }
 
 button{
@@ -197,54 +217,155 @@ button{
   font-weight:bold;
   cursor:pointer;
   box-shadow:0 4px 10px rgba(0,0,0,.18);
+  transition:.15s;
 }
 
 button:hover{
-  opacity:.9;
+  opacity:.92;
+}
+
+button:active{
+  transform:scale(.98);
 }
 
 .btn-danger{
   background:#a83232;
 }
 
+.btn-secondary{
+  background:#7c6350;
+}
+
+.btn-row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+/* ===== KATEGORI CHIPS ===== */
+.chip-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:12px 0 15px;
+}
+
+.chip{
+  background:#f3e5d5;
+  color:#6d3c1c;
+  border:1px solid #dfc4a8;
+  padding:7px 13px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:bold;
+  box-shadow:none;
+}
+
+.chip.active, .chip:hover{
+  background:#8a4d21;
+  color:white;
+  border-color:#8a4d21;
+}
+
+.save-day-bar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:12px;
+  padding:10px 14px;
+  background:#f7ecdf;
+  border-radius:12px;
+  font-size:13.5px;
+}
+
+.save-day-bar select{
+  width:auto;
+  margin:0;
+  padding:7px 12px;
+  font-size:14px;
+}
+
 /* ===== MASAKAN ===== */
+.result-info{
+  margin-top:14px;
+  font-size:13.5px;
+  color:#735b48;
+  font-weight:bold;
+}
+
 .recipe-grid{
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:15px;
-  margin-top:15px;
+  margin-top:12px;
 }
 
 .recipe{
   background:#fff;
   border-radius:16px;
-  padding:18px;
+  overflow:hidden;
   border:1px solid #ead8c5;
-  box-shadow:0 4px 12px rgba(0,0,0,0.05);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  box-shadow:0 4px 12px rgba(0,0,0,0.06);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
 }
 
-.recipe img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 12px;
+.recipe-banner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 16px;
+  color:white;
+  background:linear-gradient(135deg,#8a4d21,#c97f36);
+}
+
+.recipe-banner.cat-sayur{ background:linear-gradient(135deg,#2e6f40,#589f64); }
+.recipe-banner.cat-ikan{ background:linear-gradient(135deg,#1f5f7a,#3e8eae); }
+.recipe-banner.cat-daging{ background:linear-gradient(135deg,#7b241c,#b03a2e); }
+.recipe-banner.cat-telur{ background:linear-gradient(135deg,#b9770e,#e2a42b); }
+.recipe-banner.cat-nasi{ background:linear-gradient(135deg,#6e3b1e,#a85d2e); }
+.recipe-banner.cat-auto{ background:linear-gradient(135deg,#5b4372,#8665a3); }
+
+.recipe-emoji{
+  font-size:34px;
+  line-height:1;
+}
+
+.recipe-badges{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+.badge{
+  background:rgba(0,0,0,.22);
+  padding:4px 9px;
+  border-radius:12px;
+  font-size:11.5px;
+  font-weight:bold;
+}
+
+.recipe-body{
+  padding:16px;
+  flex:1;
 }
 
 .recipe h3{
   color:#6d3c1c;
   margin-bottom:8px;
   border-bottom:2px solid #f4e8db;
-  padding-bottom:5px;
+  padding-bottom:6px;
+  font-size:17px;
 }
 
 .recipe p{
   font-size:13.5px;
   margin-top:8px;
-  line-height:1.6;
+  line-height:1.55;
   color:#4a3525;
 }
 
@@ -252,16 +373,19 @@ button:hover{
   margin-left:18px;
   margin-top:6px;
   font-size:13px;
-  line-height:1.5;
+  line-height:1.55;
   color:#523e30;
 }
 
 .recipe li{
-  margin-bottom:6px;
+  margin-bottom:5px;
 }
 
-.recipe button{
-  margin-top:12px;
+.recipe-footer{
+  padding:0 16px 16px;
+}
+
+.recipe-footer button{
   width:100%;
 }
 
@@ -272,24 +396,40 @@ button:hover{
   gap:10px;
   padding:12px;
   background:#fff;
-  border-bottom:1px solid #ead8c5;
-  border-radius:8px;
-  margin-bottom:6px;
+  border:1px solid #ead8c5;
+  border-radius:10px;
+  margin-bottom:8px;
 }
 
 .list-item input[type="checkbox"]{
-  width:auto;
+  width:18px;
+  height:18px;
   margin:0;
+  cursor:pointer;
+  accent-color:#8a4d21;
 }
 
 .list-item span{
   flex:1;
+  word-break:break-word;
+}
+
+.list-item.checked span{
+  text-decoration:line-through;
+  opacity:.55;
 }
 
 .delete{
   background:#a83232;
-  padding:7px 12px;
+  padding:6px 12px;
   border-radius:8px;
+  box-shadow:none;
+}
+
+.empty-msg{
+  color:#856c58;
+  font-size:14px;
+  padding:10px 4px;
 }
 
 /* ===== TIMER ===== */
@@ -297,11 +437,20 @@ button:hover{
   text-align:center;
 }
 
+.timer-presets{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:10px 0 6px;
+}
+
 .timer-display{
   font-size:64px;
   font-weight:bold;
   color:#6d3c1c;
-  margin:20px 0;
+  margin:16px 0 20px;
+  font-variant-numeric:tabular-nums;
 }
 
 /* ===== BUDGET ===== */
@@ -316,6 +465,130 @@ button:hover{
 
 .total strong{
   font-size:28px;
+}
+
+/* ===== MODAL BACA SAYA ===== */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(24,13,6,.72);
+  backdrop-filter:blur(4px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  z-index:1000;
+}
+
+.modal-backdrop.open{
+  display:flex;
+  animation:fadeIn .2s ease;
+}
+
+@keyframes fadeIn{
+  from{ opacity:0; }
+  to{ opacity:1; }
+}
+
+.modal-box{
+  background:#fffaf2;
+  color:#3d2819;
+  width:min(640px,100%);
+  max-height:86vh;
+  overflow-y:auto;
+  border-radius:22px;
+  padding:24px;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);
+  border:1px solid #e4ceb6;
+}
+
+.modal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:2px solid #eedec9;
+  padding-bottom:12px;
+  margin-bottom:16px;
+}
+
+.modal-header h2{
+  color:#6d3c1c;
+  font-size:21px;
+}
+
+.modal-section{
+  margin-bottom:18px;
+}
+
+.modal-section h3{
+  color:#6d3c1c;
+  font-size:15.5px;
+  margin-bottom:8px;
+}
+
+.modal-section p{
+  font-size:14px;
+  line-height:1.6;
+  color:#4a3525;
+}
+
+.guide-list{
+  margin-left:18px;
+  font-size:13.8px;
+  line-height:1.65;
+  color:#4a3525;
+}
+
+.guide-list li{
+  margin-bottom:6px;
+}
+
+.note-box{
+  margin-top:10px;
+  padding:10px 13px;
+  border-radius:10px;
+  background:#f5e7d5;
+  border-left:4px solid #8a4d21;
+  font-size:13px;
+  line-height:1.55;
+}
+
+.license-box{
+  background:#f7efe4;
+  border:1px solid #e2ccb3;
+  border-radius:12px;
+  padding:14px;
+  font-family:"Courier New",Courier,monospace;
+  font-size:12px;
+  line-height:1.55;
+  color:#452f1e;
+  white-space:pre-wrap;
+}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%) translateY(90px);
+  background:#3d2412;
+  color:white;
+  padding:12px 20px;
+  border-radius:25px;
+  font-size:14px;
+  font-weight:bold;
+  box-shadow:0 8px 25px rgba(0,0,0,.35);
+  z-index:1100;
+  opacity:0;
+  transition:.3s ease;
+  max-width:90%;
+  text-align:center;
+}
+
+.toast.show{
+  transform:translateX(-50%) translateY(0);
+  opacity:1;
 }
 
 /* ===== FOOTER ===== */
@@ -334,12 +607,14 @@ footer{
   .menu-card{ padding:18px 10px; }
   .menu-icon{ font-size:35px; }
   .panel{ padding:18px; }
+  .modal-box{ padding:18px; }
 }
 
 @media(max-width:420px){
   .menu-grid{ grid-template-columns:1fr 1fr; gap:10px; }
   .menu-card h3{ font-size:14px; }
   .menu-card p{ font-size:11px; }
+  .timer-display{ font-size:52px; }
 }
 </style>
 </head>
@@ -357,8 +632,11 @@ footer{
       <span>developer : fatur62</span>
     </div>
     <div class="visitor-counter">
-      <span>👁️ Pengunjung: <span id="visitorCount">Memuat...</span></span>
+      <span>👁️ Pengunjung: <span id="visitorCount">...</span></span>
     </div>
+    <button type="button" class="readme-btn" onclick="openReadme()">
+      📖 Baca Saya
+    </button>
   </div>
 </header>
 
@@ -375,7 +653,7 @@ footer{
     <div class="menu-card" onclick="openPanel('masak')">
       <div class="menu-icon">🥘</div>
       <h3>Mau Masak Apa?</h3>
-      <p>Cari masakan dari bahan apa saja yang tersedia</p>
+      <p>33+ resep Nusantara &amp; racikan otomatis</p>
     </div>
 
     <div class="menu-card" onclick="openPanel('mingguan')">
@@ -387,7 +665,7 @@ footer{
     <div class="menu-card" onclick="openPanel('belanja')">
       <div class="menu-icon">🛒</div>
       <h3>Daftar Belanja</h3>
-      <p>Catat kebutuhan belanja dapur</p>
+      <p>Catat &amp; centang kebutuhan dapur</p>
     </div>
 
     <div class="menu-card" onclick="openPanel('stok')">
@@ -405,44 +683,68 @@ footer{
     <div class="menu-card" onclick="openPanel('timer')">
       <div class="menu-icon">⏱️</div>
       <h3>Timer Dapur</h3>
-      <p>Pengingat waktu memasak</p>
+      <p>Pengingat waktu masak + alarm</p>
     </div>
 
   </div>
 
   <!-- MASAK -->
   <section id="masak" class="panel">
-    <button class="close-btn" onclick="closePanels()">×</button>
+    <button class="close-btn" onclick="closePanels()" aria-label="Tutup">×</button>
     <h2>🥘 Mau Masak Apa?</h2>
 
-    <p>Masukkan bahan/jenis masakan apa saja (contoh: tempe, tahu, kentang, lele, ayam, telur, cumi, dll):</p>
+    <p>Ketik bahan atau nama masakan (contoh: ayam, telur, tempe, bayam, udang, cumi, daging, terong, mie):</p>
 
-    <input id="bahanInput" placeholder="Ketik bahan apa saja di sini...">
+    <input id="bahanInput" placeholder="Ketik bahan di sini lalu tekan Enter...">
 
-    <button onclick="cariMasakan()">🔍 Cari Masakan</button>
+    <div class="btn-row">
+      <button onclick="cariMasakan()">🔍 Cari Masakan</button>
+      <button class="btn-secondary" onclick="tampilkanSemuaResep()">📖 Lihat Semua Resep</button>
+    </div>
 
+    <div class="chip-bar" id="kategoriChips">
+      <button class="chip active" onclick="filterKategori('Semua', this)">Semua</button>
+      <button class="chip" onclick="filterKategori('Ayam', this)">🍗 Ayam</button>
+      <button class="chip" onclick="filterKategori('Telur', this)">🥚 Telur</button>
+      <button class="chip" onclick="filterKategori('Tempe & Tahu', this)">🫘 Tempe &amp; Tahu</button>
+      <button class="chip" onclick="filterKategori('Ikan & Seafood', this)">🐟 Ikan &amp; Seafood</button>
+      <button class="chip" onclick="filterKategori('Daging', this)">🥩 Daging</button>
+      <button class="chip" onclick="filterKategori('Sayuran', this)">🥬 Sayuran</button>
+      <button class="chip" onclick="filterKategori('Nasi & Mi', this)">🍜 Nasi &amp; Mi</button>
+    </div>
+
+    <div class="save-day-bar">
+      <label for="pilihHariSimpan"><b>Simpan resep ke Menu Hari:</b></label>
+      <select id="pilihHariSimpan"></select>
+    </div>
+
+    <div id="infoHasil" class="result-info"></div>
     <div id="hasilMasakan" class="recipe-grid"></div>
   </section>
 
   <!-- MENU MINGGUAN -->
   <section id="mingguan" class="panel">
-    <button class="close-btn" onclick="closePanels()">×</button>
+    <button class="close-btn" onclick="closePanels()" aria-label="Tutup">×</button>
     <h2>📅 Menu Keluarga 7 Hari</h2>
+    <p style="font-size:13px;color:#735b48;margin-bottom:12px;">Perubahan tersimpan otomatis saat diketik.</p>
     <div id="menuMingguan"></div>
   </section>
 
   <!-- BELANJA -->
   <section id="belanja" class="panel">
-    <button class="close-btn" onclick="closePanels()">×</button>
+    <button class="close-btn" onclick="closePanels()" aria-label="Tutup">×</button>
     <h2>🛒 Daftar Belanja</h2>
-    <input id="belanjaInput" placeholder="Contoh: minyak goreng">
-    <button onclick="tambahBelanja()">＋ Tambah</button>
+    <input id="belanjaInput" placeholder="Contoh: minyak goreng 2 liter">
+    <div class="btn-row">
+      <button onclick="tambahBelanja()">＋ Tambah</button>
+      <button class="btn-secondary" onclick="bersihkanBelanjaSelesai()">🧹 Hapus yg Tercentang</button>
+    </div>
     <div id="daftarBelanja" style="margin-top:15px"></div>
   </section>
 
   <!-- STOK -->
   <section id="stok" class="panel">
-    <button class="close-btn" onclick="closePanels()">×</button>
+    <button class="close-btn" onclick="closePanels()" aria-label="Tutup">×</button>
     <h2>📦 Stok Dapur</h2>
     <input id="stokInput" placeholder="Contoh: daging sapi 500gr, ikan nila 2 ekor">
     <button onclick="tambahStok()">＋ Tambah Stok</button>
@@ -451,11 +753,14 @@ footer{
 
   <!-- BUDGET -->
   <section id="budget" class="panel">
-    <button class="close-btn" onclick="closePanels()">×</button>
+    <button class="close-btn" onclick="closePanels()" aria-label="Tutup">×</button>
     <h2>💰 Kalkulator Belanja</h2>
-    <input id="namaHarga" placeholder="Nama bahan">
-    <input id="nilaiHarga" type="number" placeholder="Harga (Rp)">
-    <button onclick="tambahHarga()">＋ Tambahkan</button>
+    <input id="namaHarga" placeholder="Nama bahan (contoh: Ayam 1 kg)">
+    <input id="nilaiHarga" type="number" min="1" placeholder="Harga (Rp)">
+    <div class="btn-row">
+      <button onclick="tambahHarga()">＋ Tambahkan</button>
+      <button class="btn-danger" onclick="resetHarga()">🗑️ Reset Daftar</button>
+    </div>
     <div id="daftarHarga" style="margin-top:15px"></div>
     <div class="total">
       <div>Total Belanja</div>
@@ -465,58 +770,117 @@ footer{
 
   <!-- TIMER -->
   <section id="timer" class="panel">
-    <button class="close-btn" onclick="closePanels()">×</button>
+    <button class="close-btn" onclick="closePanels()" aria-label="Tutup">×</button>
     <div class="timer">
       <h2>⏱️ Timer Dapur</h2>
-      <input id="menit" type="number" placeholder="Masukkan menit" min="1">
+      <p style="font-size:13px;color:#735b48;margin-bottom:8px;">Pilih cepat atau ketik sendiri (bisa desimal, misal 0.5 = 30 detik):</p>
+      <div class="timer-presets">
+        <button class="chip" onclick="setPresetTimer(3)">3 mnt</button>
+        <button class="chip" onclick="setPresetTimer(5)">5 mnt</button>
+        <button class="chip" onclick="setPresetTimer(10)">10 mnt</button>
+        <button class="chip" onclick="setPresetTimer(15)">15 mnt</button>
+        <button class="chip" onclick="setPresetTimer(30)">30 mnt</button>
+      </div>
+      <input id="menit" type="number" step="0.5" min="0.1" placeholder="Masukkan menit">
       <div class="timer-display" id="timerDisplay">00:00</div>
-      <button onclick="mulaiTimer()">▶ Mulai</button>
-      <button onclick="stopTimer()" class="btn-danger">■ Stop</button>
+      <div class="btn-row" style="justify-content:center">
+        <button onclick="mulaiTimer()">▶ Mulai</button>
+        <button onclick="stopTimer()" class="btn-danger">■ Stop</button>
+      </div>
     </div>
   </section>
 
 </main>
 
+<!-- MODAL BACA SAYA -->
+<div id="readmeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="readmeTitle" onclick="handleModalBackdrop(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="readmeTitle">📖 Baca Saya — DAPURKU</h2>
+      <button type="button" class="close-btn" style="float:none" onclick="closeReadme()" aria-label="Tutup">×</button>
+    </div>
+
+    <div class="modal-section">
+      <h3>Tentang Aplikasi</h3>
+      <p><b>DAPURKU</b> adalah aplikasi web ringan asisten dapur harian untuk membantu mencari ide masakan Nusantara, menyusun jadwal menu keluarga, mencatat belanja, memantau stok, menghitung pengeluaran, hingga pengingat waktu memasak.</p>
+    </div>
+
+    <div class="modal-section">
+      <h3>Panduan Penggunaan Singkat</h3>
+      <ol class="guide-list">
+        <li><b>Mau Masak Apa?</b> — Pilih kategori cepat atau ketik bahan yang ada di dapur (misal: <i>ayam, tempe, telur, bayam</i>). Jika bahan belum ada di 33 resep utama, aplikasi otomatis meracikkan 2 ide masakan. Pilih hari tujuan lalu klik <b>Simpan ke Menu Mingguan</b>.</li>
+        <li><b>Menu Mingguan</b> — Tulis rencana menu Senin–Minggu; setiap ketikan tersimpan otomatis.</li>
+        <li><b>Daftar Belanja</b> — Tambahkan barang belanjaan dan centang saat sudah dibeli. Gunakan tombol <b>Hapus yg Tercentang</b> untuk merapikan daftar.</li>
+        <li><b>Stok Dapur</b> — Catat bahan makanan yang masih tersedia di kulkas atau lemari dapur.</li>
+        <li><b>Hitung Belanja</b> — Masukkan nama bahan dan harga untuk menjumlahkan total pengeluaran belanja secara otomatis.</li>
+        <li><b>Timer Dapur</b> — Pilih tombol waktu cepat atau masukkan menit sendiri; alarm akan berbunyi saat waktu habis.</li>
+      </ol>
+      <div class="note-box">
+        <b>Catatan Penyimpanan:</b> Semua catatan menu, belanja, stok, dan hitungan anggaran disimpan secara lokal di browser perangkat Anda (<i>localStorage</i>) tanpa memerlukan akun atau login.
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h3>Lisensi MIT (MIT License)</h3>
+      <div class="license-box">MIT License
+
+Copyright (c) 2026 fatur62
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</div>
+    </div>
+
+    <div style="text-align:right">
+      <button type="button" onclick="closeReadme()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
 <footer>
-  © 2026 DAPURKU • Asisten Dapur Ibu<br>
+  © 2026 DAPURKU • Asisten Dapur Ibu • Lisensi MIT<br>
   Dibuat dengan ❤️ oleh fatur62
 </footer>
 
 <script>
-
 /* =========================================
-   VISITOR COUNTER
+   UTILITIES (ESCAPE HTML, TOAST, STORAGE)
 ========================================= */
-function initVisitorCounter() {
-  const counterEl = document.getElementById("visitorCount");
-  const namespace = "dapurku-fatur62-app";
-  const key = "visits";
-  const apiUrl = `https://api.countapi.xyz/hit/${namespace}/${key}`;
-
-  fetch(apiUrl)
-    .then(res => {
-      if(!res.ok) throw new Error("Gagal terhubung ke server counter");
-      return res.json();
-    })
-    .then(data => {
-      if(data && typeof data.value === "number"){
-        counterEl.textContent = data.value.toLocaleString("id-ID");
-      } else {
-        throw new Error("Format respons tidak valid");
-      }
-    })
-    .catch(() => {
-      let localVisits = Number(localStorage.getItem("dapurku_visits") || 105);
-      localVisits += 1;
-      localStorage.setItem("dapurku_visits", localVisits);
-      counterEl.textContent = localVisits.toLocaleString("id-ID");
-    });
+function escapeHtml(str){
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
+let toastTimer = null;
+function showToast(pesan){
+  const el = document.getElementById("toast");
+  if(!el) return;
+  el.textContent = pesan;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
 
-/* =========================================
-   STORAGE HELPERS
-========================================= */
 function safeGetStorage(key, fallback){
   try {
     const raw = localStorage.getItem(key);
@@ -536,6 +900,66 @@ function safeSetStorage(key, value){
   }
 }
 
+/* =========================================
+   MODAL BACA SAYA
+========================================= */
+function openReadme(){
+  const modal = document.getElementById("readmeModal");
+  if(!modal) return;
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeReadme(){
+  const modal = document.getElementById("readmeModal");
+  if(!modal) return;
+  modal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function handleModalBackdrop(event){
+  if(event.target && event.target.id === "readmeModal"){
+    closeReadme();
+  }
+}
+
+/* =========================================
+   VISITOR COUNTER (COUNTERAPI.DEV + FALLBACK)
+========================================= */
+function initVisitorCounter(){
+  const counterEl = document.getElementById("visitorCount");
+  if(!counterEl) return;
+
+  const fallbackLocal = () => {
+    let localVisits = Number(localStorage.getItem("dapurku_visits") || 105);
+    localVisits += 1;
+    localStorage.setItem("dapurku_visits", localVisits);
+    counterEl.textContent = localVisits.toLocaleString("id-ID");
+  };
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 3000);
+
+  fetch("https://api.counterapi.dev/v1/dapurku-fatur62-app/visits/up", {
+    signal: controller.signal
+  })
+    .then(res => {
+      clearTimeout(timeoutId);
+      if(!res.ok) throw new Error("Counter API error");
+      return res.json();
+    })
+    .then(data => {
+      if(data && typeof data.count === "number"){
+        counterEl.textContent = data.count.toLocaleString("id-ID");
+      } else {
+        fallbackLocal();
+      }
+    })
+    .catch(() => {
+      clearTimeout(timeoutId);
+      fallbackLocal();
+    });
+}
 
 /* =========================================
    PANEL NAVIGATION
@@ -546,242 +970,690 @@ function openPanel(id){
   if(!panel) return;
   panel.classList.add("active");
 
-  setTimeout(()=>{
-    panel.scrollIntoView({
-      behavior:"smooth",
-      block:"start"
-    });
-  },100);
+  if(id === "masak" && hasilTerakhir.length === 0){
+    tampilkanSemuaResep();
+  }
+
+  setTimeout(() => {
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 100);
 }
 
 function closePanels(){
-  document.querySelectorAll(".panel")
-    .forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
 }
 
-
 /* =========================================
-   DATABASE RESEP NUSANTARA LENGKAP & ALAMI
+   DATABASE 33 RESEP NUSANTARA LENGKAP
 ========================================= */
 const resepMaster = [
-  // --- TEMPE ---
+  // --- TEMPE & TAHU ---
   {
     nama: "Orek Tempe Basah Kecap Manis",
-    bahan: ["tempe"],
-    gambar: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80",
-    detailBahan: "1 papan tempe (potong dadu), 3 siung bawang merah, 2 siung bawang putih, 3 sdm kecap manis, 1 cm lengkuas, 1 lembar daun salam, garam & gula secukupnya.",
+    kategori: "Tempe & Tahu",
+    waktu: "20 mnt",
+    ikon: "🫘",
+    bahan: ["tempe", "kecap", "cabai"],
+    detailBahan: "1 papan tempe (potong dadu), 4 bawang merah, 3 bawang putih, 3 cabai merah iris, 3 sdm kecap manis, 1 cm lengkuas, 1 daun salam, garam & gula secukupnya.",
     langkah: [
       "Goreng tempe hingga setengah matang, lalu tiriskan.",
-      "Tumis bawang merah, bawang putih, lengkuas, dan daun salam sampai harum.",
+      "Tumis bawang merah, bawang putih, cabai iris, lengkuas, dan daun salam sampai harum.",
       "Masukkan tempe goreng, kecap manis, garam, gula, dan sedikit air.",
       "Masak dengan api sedang sampai kuah kecap meresap sempurna."
     ]
   },
   {
     nama: "Tempe Mendoan Gurih Khas Banyumas",
-    bahan: ["tempe"],
-    gambar: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80",
-    detailBahan: "1 papan tempe mendoan/daun, 150gr tepung terigu, 2 sdm tepung beras, 2 batang daun bawang iris, 1 sdt ketumbar halus, 2 siung bawang putih halus.",
+    kategori: "Tempe & Tahu",
+    waktu: "15 mnt",
+    ikon: "🫓",
+    bahan: ["tempe", "tepung", "daun bawang"],
+    detailBahan: "1 papan tempe mendoan/iris tipis, 150gr tepung terigu, 2 sdm tepung beras, 2 batang daun bawang iris, 1 sdt ketumbar halus, 2 bawang putih halus, garam & air.",
     langkah: [
-      "Campur tepung terigu, tepung beras, ketumbar, bawang putih halus, irisan daun bawang, dan air hingga adonan cukup kental.",
-      "Celupkan tempe ke dalam adonan tepung hingga rata.",
-      "Goreng dalam minyak panas sebentar saja (jangan terlalu kering) agar tekstur mendoan tetap lembut.",
+      "Campur tepung terigu, tepung beras, ketumbar, bawang putih halus, daun bawang, garam, dan air hingga adonan agak kental.",
+      "Celupkan lembaran tempe ke dalam adonan tepung hingga rata.",
+      "Goreng dalam minyak panas sebentar saja agar tekstur tetap lembut dan tidak kering.",
       "Sajikan hangat bersama sambal kecap cabai rawit."
     ]
   },
-
-  // --- TAHU ---
   {
     nama: "Tahu Isi Sayuran Crispy (Tahu Jeletot)",
-    bahan: ["tahu"],
-    gambar: "https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=600&q=80",
-    detailBahan: "10 buah tahu pong/cokelat, 100gr wortel serut, 100gr tauge, 5 cabai rawit cincang, tepung terigu, garam & lada.",
+    kategori: "Tempe & Tahu",
+    waktu: "25 mnt",
+    ikon: "🥟",
+    bahan: ["tahu", "wortel", "tauge", "kol", "cabai"],
+    detailBahan: "10 buah tahu pong/cokelat, 100gr wortel serut, 100gr tauge, kol iris tipis, 5 cabai rawit cincang, 150gr tepung terigu, 2 sdm tepung beras, bawang putih halus, garam & lada.",
     langkah: [
-      "Tumis wortel, tauge, dan cabai rawit cincang dengan sedikit garam hingga layu.",
-      "Belah satu sisi tahu, masukkan isian tumisan sayur secukupnya.",
-      "Celupkan tahu ke dalam adonan tepung terigu encer yang diberi sedikit garam.",
-      "Goreng dalam minyak panas hingga berwarna kuning keemasan dan renyah."
+      "Tumis bawang putih, wortel, kol, tauge, dan cabai rawit cincang dengan garam hingga layu.",
+      "Belah satu sisi tahu, lalu masukkan isian tumisan sayur secukupnya.",
+      "Celupkan tahu ke adonan tepung terigu, tepung beras, sedikit kunyit bubuk, garam, dan air.",
+      "Goreng dalam minyak panas hingga kuning keemasan dan renyah."
     ]
   },
   {
-    nama: "Tahu Bacem Manis Gurih Khas Jogja",
-    bahan: ["tahu"],
-    gambar: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80",
-    detailBahan: "10 buah tahu putih tebal, 50gr gula jawa, 2 sdm air asam jawa, 5 siung bawang merah, 3 siung bawang putih, 1 sdt ketumbar, air kelapa/air biasa.",
+    nama: "Tahu & Tempe Bacem Khas Jogja",
+    kategori: "Tempe & Tahu",
+    waktu: "40 mnt",
+    ikon: "🍯",
+    bahan: ["tahu", "tempe", "gula jawa", "air kelapa"],
+    detailBahan: "8 tahu putih tebal, 1 papan tempe, 80gr gula jawa, 2 sdm kecap manis, 2 sdm air asam jawa, 6 bawang merah, 4 bawang putih, 1 sdt ketumbar, 2 daun salam, lengkuas, 500ml air kelapa/air biasa.",
     langkah: [
       "Haluskan bawang merah, bawang putih, dan ketumbar.",
-      "Ungkep tahu bersama bumbu halus, gula jawa, air asam jawa, daun salam, lengkuas, dan air hingga air menyusut dan meresap.",
-      "Goreng tahu bacem sebentar saja dengan api sedang hingga kecokelatan."
+      "Susun tahu dan tempe di wajan bersama bumbu halus, gula jawa, kecap, air asam jawa, daun salam, lengkuas, garam, dan air kelapa.",
+      "Ungkep dengan api kecil hingga air menyusut habis dan bumbu meresap manis gurih.",
+      "Goreng sebentar saja dalam minyak panas agar tidak gosong, lalu sajikan."
     ]
   },
 
-  // --- KENTANG ---
+  // --- TELUR ---
   {
-    nama: "Perkedel Kentang Daging Cincang Soft & Gurih",
-    bahan: ["kentang"],
-    gambar: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80",
-    detailBahan: "500gr kentang, 50gr daging sapi/ayam cincang, 1 telur (kocok lepas), 3 siung bawang merah goreng, 1/4 sdt pala bubuk, seledri iris, garam & lada.",
+    nama: "Telur Balado Pedas Manis",
+    kategori: "Telur",
+    waktu: "25 mnt",
+    ikon: "🥚",
+    bahan: ["telur", "cabai", "tomat"],
+    detailBahan: "6 butir telur rebus kupas, 10 cabai merah keriting, 4 cabai rawit, 6 bawang merah, 3 bawang putih, 1 buah tomat, 2 daun jeruk, garam & gula pasir.",
     langkah: [
-      "Kupas kentang, potong-potong lalu goreng hingga matang. Haluskan selagi hangat.",
-      "Campurkan kentang halus dengan daging cincang, bawang goreng, seledri, pala, garam, dan lada.",
-      "Bentuk bulat pipih, celupkan ke kocokan telur.",
-      "Goreng dalam minyak panas hingga berwarna kuning kecokelatan."
+      "Goreng telur rebus dalam minyak panas sebentar sampai permukaannya berkulit kuning kecokelatan, tiriskan.",
+      "Ulek kasar cabai merah, cabai rawit, bawang merah, bawang putih, dan tomat.",
+      "Tumis bumbu balado bersama daun jeruk hingga harum dan matang berminyak.",
+      "Beri garam dan gula, masukkan telur, aduk rata sampai terbalut sambal."
     ]
   },
   {
-    nama: "Sambal Goreng Kentang Ati Ampela",
-    bahan: ["kentang"],
-    gambar: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80",
-    detailBahan: "500gr kentang (dadu kecil), 3 pasang ati ampela (rebus & potong), 5 cabai merah halus, 4 bawang merah, 2 bawang putih, 1 santan instan kecil, daun salam & serai.",
+    nama: "Telur Dadar Padang Tebal & Gurih",
+    kategori: "Telur",
+    waktu: "20 mnt",
+    ikon: "🍳",
+    bahan: ["telur", "daun bawang", "kelapa", "tepung"],
+    detailBahan: "4 butir telur ayam/bebek, 2 sdm tepung beras, 2 batang daun bawang iris, 2 lembar daun kunyit iris halus, 3 cabai merah giling, 4 bawang merah iris, 2 bawang putih halus, garam & kaldu.",
     langkah: [
-      "Goreng potong kentang hingga matang dan berkulit.",
-      "Tumis bumbu halus cabai dan bawang bersama daun salam serta serai hingga wangi.",
-      "Masukkan potongan ati ampela dan kentang goreng.",
-      "Tuang sedikit santan, beri garam, gula, dan penyedap. Masak hingga santan meresap kering."
+      "Kocok lepas telur bersama tepung beras hingga tidak bergerindil.",
+      "Masukkan cabai giling, bawang merah, bawang putih, daun bawang, daun kunyit, garam, dan kaldu, aduk rata.",
+      "Panaskan minyak agak banyak di wajan cekung, tuang adonan dan masak dengan api kecil sambil ditutup agar matang merata.",
+      "Balik perlahan sekali saja hingga kedua sisi kecokelatan, lalu potong-potong."
     ]
   },
-
-  // --- LELE & IKAN ---
   {
-    nama: "Penyetan Lele Goreng Sambal Terasi",
-    bahan: ["lele", "ikan"],
-    gambar: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80",
-    detailBahan: "500gr ikan lele, 1 sdm jeruk nipis, 3 siung bawang putih, 2 cm kunyit, 1 sdt ketumbar, bahan sambal terasi (cabai, tomat, terasi bakar).",
+    nama: "Semur Telur Kentang Kecap",
+    kategori: "Telur",
+    waktu: "30 mnt",
+    ikon: "🍲",
+    bahan: ["telur", "kentang", "kecap", "pala"],
+    detailBahan: "5 butir telur rebus, 2 buah kentang potong dadu (goreng setengah matang), 5 bawang merah, 3 bawang putih, 3 butir kemiri, 1/4 sdt pala bubuk, 4 sdm kecap manis, 2 cengkeh, garam & lada.",
     langkah: [
-      "Bersihkan lele, lumuri jeruk nipis. Haluskan bawang putih, kunyit, ketumbar, dan garam, lalu marinasi lele selama 15 menit.",
-      "Goreng lele dalam minyak panas hingga garing dan kering.",
-      "Goreng bahan sambal lalu ulek kasar bersama terasi bakar, gula, dan garam.",
-      "Penyet lele goreng di atas sambal terasi, sajikan dengan lalapan."
+      "Haluskan bawang merah, bawang putih, dan kemiri.",
+      "Tumis bumbu halus bersama cengkeh dan pala bubuk hingga wangi.",
+      "Masukkan telur rebus, kentang goreng, kecap manis, garam, lada, dan 300ml air.",
+      "Masak hingga kuah mengental cokelat pekat dan bumbu meresap."
+    ]
+  },
+  {
+    nama: "Orak-Arik Telur Buncis Wortel",
+    kategori: "Telur",
+    waktu: "15 mnt",
+    ikon: "🥕",
+    bahan: ["telur", "buncis", "wortel", "sayur"],
+    detailBahan: "3 butir telur, 150gr buncis iris serong, 1 buah wortel potong korek api, 3 bawang putih cincang, 4 bawang merah iris, 1 sdm saus tiram, garam, lada & sedikit air.",
+    langkah: [
+      "Tumis bawang merah dan bawang putih hingga harum, sisihkan ke pinggir wajan.",
+      "Masukkan telur, aduk orak-arik hingga matang setengah kering.",
+      "Masukkan wortel dan sedikit air, masak 3 menit lalu masukkan buncis.",
+      "Tambahkan saus tiram, garam, dan lada, aduk cepat hingga sayur matang renyah."
     ]
   },
 
   // --- AYAM ---
   {
     nama: "Ayam Goreng Lengkuas Berempah",
-    bahan: ["ayam"],
-    gambar: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80",
-    detailBahan: "1 ekor ayam (potong 8), 150gr lengkuas parut, 5 siung bawang merah, 3 siung bawang putih, 3 cm kunyit, 1 sdt ketumbar, daun salam & serai.",
+    kategori: "Ayam",
+    waktu: "45 mnt",
+    ikon: "🍗",
+    bahan: ["ayam", "lengkuas", "kunyit"],
+    detailBahan: "1 ekor ayam potong 8, 150gr lengkuas parut, 6 bawang merah, 4 bawang putih, 3 cm kunyit, 1 sdt ketumbar, 3 kemiri, 2 batang serai, 3 daun salam, garam.",
     langkah: [
-      "Haluskan bawang merah, bawang putih, kunyit, dan ketumbar.",
-      "Ungkep ayam bersama bumbu halus, parutan lengkuas, serai, daun salam, dan air hingga ayam empuk dan air menyusut.",
-      "Goreng ayam beserta bumbu remahan lengkuasnya hingga berwarna kuning keemasan.",
-      "Tiriskan dan taburkan remahan lengkuas crispy di atas ayam goreng."
+      "Haluskan bawang merah, bawang putih, kunyit, kemiri, dan ketumbar.",
+      "Ungkep ayam bersama bumbu halus, lengkuas parut, serai, daun salam, garam, dan 400ml air hingga ayam empuk dan air menyusut.",
+      "Goreng ayam hingga kuning keemasan, lalu goreng sisa serundeng lengkuas dengan saringan halus hingga garing.",
+      "Sajikan ayam hangat dengan taburan remahan lengkuas gurih."
+    ]
+  },
+  {
+    nama: "Soto Ayam Lamongan Kuah Kuning",
+    kategori: "Ayam",
+    waktu: "45 mnt",
+    ikon: "🍜",
+    bahan: ["ayam", "soto", "soun", "kol", "telur"],
+    detailBahan: "500gr ayam, 1.5 liter air, 6 bawang merah, 4 bawang putih, 3 cm kunyit bakar, 2 cm jahe, 4 kemiri, 2 serai, 4 daun jeruk, pelengkap: soun, kol iris, telur rebus, jeruk nipis, koya.",
+    langkah: [
+      "Rebus ayam hingga empuk, angkat lalu goreng sebentar dan suwir-suwir dagingnya.",
+      "Haluskan bawang merah, bawang putih, kunyit, jahe, dan kemiri, lalu tumis bersama serai dan daun jeruk hingga matang harum.",
+      "Masukkan tumisan bumbu ke dalam kaldu rebusan ayam, bumbui garam, gula, dan lada.",
+      "Sajikan kuah soto panas di mangkuk bersama soun, kol, suwiran ayam, telur, dan perasan jeruk nipis."
+    ]
+  },
+  {
+    nama: "Ayam Kecap Mentega Bawang Bombay",
+    kategori: "Ayam",
+    waktu: "25 mnt",
+    ikon: "🍖",
+    bahan: ["ayam", "kecap", "mentega", "bombay"],
+    detailBahan: "500gr ayam potong kecil, 2 sdm margarin/mentega, 1 bawang bombay iris, 3 bawang putih memarkan, 3 sdm kecap manis, 1 sdm kecap inggris/saus tiram, 1/2 jeruk nipis, lada & garam.",
+    langkah: [
+      "Lumuri ayam dengan jeruk nipis dan sedikit garam, lalu goreng hingga matang berkulit.",
+      "Lelehkan mentega di wajan, tumis bawang putih dan bawang bombay hingga layu harum.",
+      "Masukkan kecap manis, saus tiram/kecap inggris, lada, dan sedikit air.",
+      "Masukkan ayam goreng, aduk cepat hingga saus mengkilap menyelimuti ayam."
+    ]
+  },
+  {
+    nama: "Opor Ayam Kuning Gurih",
+    kategori: "Ayam",
+    waktu: "40 mnt",
+    ikon: "🍛",
+    bahan: ["ayam", "santan", "kunyit", "opor"],
+    detailBahan: "700gr ayam potong, 1 bungkus santan instan + 600ml air, 6 bawang merah, 4 bawang putih, 4 kemiri sangrai, 2 cm kunyit, 1 sdt ketumbar, 1/2 sdt jintan, serai, daun salam, daun jeruk.",
+    langkah: [
+      "Haluskan bawang merah, bawang putih, kemiri, kunyit, ketumbar, dan jintan.",
+      "Tumis bumbu halus bersama serai, lengkuas, daun salam, dan daun jeruk sampai wangi.",
+      "Masukkan ayam, aduk hingga berubah warna, lalu tuang air encer santan dan masak sampai empuk.",
+      "Tuang santan kental, beri garam dan gula, aduk perlahan agar santan tidak pecah. Taburi bawang goreng."
+    ]
+  },
+  {
+    nama: "Ayam Rica-Rica Kemangi Pedas",
+    kategori: "Ayam",
+    waktu: "35 mnt",
+    ikon: "🌶️",
+    bahan: ["ayam", "kemangi", "cabai", "rica"],
+    detailBahan: "500gr ayam potong kecil, 1 ikat daun kemangi, 10 cabai merah keriting, 10 cabai rawit, 6 bawang merah, 4 bawang putih, 2 cm jahe, 2 cm kunyit, 2 serai, 4 daun jeruk, 1 daun pandan (opsional).",
+    langkah: [
+      "Haluskan kasar cabai, bawang merah, bawang putih, jahe, dan kunyit.",
+      "Tumis bumbu bersama serai dan daun jeruk sampai harum dan matang.",
+      "Masukkan ayam dan sedikit air, masak hingga ayam empuk dan kuah menyusut pedas meresap.",
+      "Matikan api atau kecilkan, masukkan daun kemangi, aduk sebentar sampai layu harum lalu angkat."
+    ]
+  },
+
+  // --- DAGING ---
+  {
+    nama: "Rendang Daging Sapi Rumahan",
+    kategori: "Daging",
+    waktu: "90 mnt",
+    ikon: "🥩",
+    bahan: ["daging", "sapi", "santan", "rendang"],
+    detailBahan: "500gr daging sapi potong kotak, 700ml santan dari 1 butir kelapa, 10 cabai merah, 8 bawang merah, 4 bawang putih, 3 cm lengkuas, 2 cm jahe, 1 sdt ketumbar, 2 serai, 4 daun jeruk, 1 daun kunyit.",
+    langkah: [
+      "Haluskan cabai, bawang merah, bawang putih, jahe, dan ketumbar.",
+      "Masak santan bersama bumbu halus, serai, lengkuas geprek, daun jeruk, dan daun kunyit sambil diaduk hingga mendidih.",
+      "Masukkan potongan daging sapi dan garam, masak dengan api kecil sambil sesekali diaduk.",
+      "Terus masak hingga santan mengering, berminyak, dan bumbu berubah warna cokelat gelap."
+    ]
+  },
+  {
+    nama: "Rawon Daging Kluwek Khas Jawa Timur",
+    kategori: "Daging",
+    waktu: "75 mnt",
+    ikon: "🍲",
+    bahan: ["daging", "sapi", "kluwek", "rawon", "tauge"],
+    detailBahan: "500gr daging sapi sandung lamur, 3 buah kluwek tua (rendam isi dengan air panas), 6 bawang merah, 4 bawang putih, 3 kemiri, 2 cm kunyit, 1 sdt ketumbar, serai, daun jeruk, daun bawang, tauge pendek.",
+    langkah: [
+      "Rebus daging hingga empuk, potong dadu dan sisihkan air kaldunya.",
+      "Haluskan kluwek bersama bawang merah, bawang putih, kemiri, kunyit, dan ketumbar.",
+      "Tumis bumbu halus bersama serai dan daun jeruk hingga harum pekat, lalu tuang ke panci kaldu daging.",
+      "Bumbui garam, gula, dan daun bawang iris. Sajikan panas dengan tauge pendek, telur asin, dan sambal terasi."
+    ]
+  },
+  {
+    nama: "Empal Gepuk Daging Empuk Manis",
+    kategori: "Daging",
+    waktu: "60 mnt",
+    ikon: "🍖",
+    bahan: ["daging", "sapi", "santan", "ketumbar", "empal"],
+    detailBahan: "500gr daging sapi has dalam/sengkel, 250ml santan sedang, 50gr gula merah, 2 sdm air asam jawa, 6 bawang merah, 4 bawang putih, 1 sdm ketumbar sangrai, 3 kemiri, lengkuas, daun salam.",
+    langkah: [
+      "Rebus daging hingga empuk, potong searah serat agak tebal, lalu pukul-pukul perlahan hingga memar pipih.",
+      "Haluskan bawang merah, bawang putih, ketumbar, dan kemiri.",
+      "Masak daging bersama bumbu halus, santan, gula merah, air asam jawa, daun salam, lengkuas, dan garam sampai kuah habis.",
+      "Goreng sebentar di minyak panas agar luarnya garing kecokelatan dan dalamnya tetap empuk."
+    ]
+  },
+
+  // --- IKAN & SEAFOOD ---
+  {
+    nama: "Penyetan Lele Goreng Sambal Terasi",
+    kategori: "Ikan & Seafood",
+    waktu: "25 mnt",
+    ikon: "🐟",
+    bahan: ["lele", "ikan", "terasi", "sambal"],
+    detailBahan: "500gr ikan lele bersihkan, 1 sdm jeruk nipis, 3 bawang putih, 2 cm kunyit, 1 sdt ketumbar, bahan sambal: 8 cabai rawit, 4 cabai merah, 1 tomat, 1 sdt terasi bakar, gula merah & garam.",
+    langkah: [
+      "Lumuri lele dengan jeruk nipis, lalu balur bumbu halus bawang putih, kunyit, ketumbar, dan garam selama 15 menit.",
+      "Goreng lele dalam minyak panas hingga kering dan garing.",
+      "Goreng cabai, bawang merah, dan tomat sebentar lalu ulek kasar bersama terasi bakar, garam, dan gula.",
+      "Penyet lele di atas cobek sambal terasi, sajikan bersama timun dan kemangi."
+    ]
+  },
+  {
+    nama: "Mangut Lele Kuah Santan Pedas",
+    kategori: "Ikan & Seafood",
+    waktu: "35 mnt",
+    ikon: "🍛",
+    bahan: ["lele", "ikan", "santan", "mangut", "kemangi"],
+    detailBahan: "500gr ikan lele (goreng/asap), 500ml santan sedang, 10 cabai rawit utuh, 6 bawang merah, 4 bawang putih, 3 cm kencur, 2 cm kunyit, 3 kemiri, 5 cabai merah, daun jeruk, daun salam, kemangi.",
+    langkah: [
+      "Haluskan bawang merah, bawang putih, cabai merah, kemiri, kencur, dan kunyit.",
+      "Tumis bumbu halus bersama daun salam, daun jeruk, dan lengkuas hingga wangi.",
+      "Tuang santan, masukkan cabai rawit utuh, garam, dan gula jawa. Masak sambil diaduk hingga mendidih.",
+      "Masukkan lele goreng/asap dan daun kemangi, masak 5 menit sampai bumbu meresap lalu angkat."
+    ]
+  },
+  {
+    nama: "Ikan Kembung Pesmol Bumbu Kuning",
+    kategori: "Ikan & Seafood",
+    waktu: "30 mnt",
+    ikon: "🐠",
+    bahan: ["ikan", "kembung", "nila", "gurame", "pesmol", "kunyit"],
+    detailBahan: "4 ekor ikan kembung (atau nila), 1 buah wortel potong korek, 1 timun buang biji potong korek, 6 bawang merah, 4 bawang putih, 4 kemiri, 3 cm kunyit, 2 cm jahe, cabai rawit utuh, 1 sdm cuka/jeruk nipis.",
+    langkah: [
+      "Bumbui ikan dengan garam dan jeruk nipis, goreng sampai matang lalu sisihkan.",
+      "Haluskan bawang merah, bawang putih, kemiri, kunyit, dan jahe, lalu tumis bersama serai dan daun salam sampai harum.",
+      "Tuang sedikit air, masukkan wortel, timun, cabai rawit utuh, garam, gula, dan sedikit cuka.",
+      "Masukkan ikan goreng, aduk perlahan hingga bumbu kuning meresap rata."
+    ]
+  },
+  {
+    nama: "Cumi Hitam Pedas Gurih",
+    kategori: "Ikan & Seafood",
+    waktu: "20 mnt",
+    ikon: "🦑",
+    bahan: ["cumi", "seafood", "cabai"],
+    detailBahan: "400gr cumi segar (jangan buang kantong tintanya), 1 jeruk nipis, 6 bawang merah iris, 4 bawang putih iris, 8 cabai rawit iris, 2 tomat hijau, 2 cm jahe geprek, 2 daun jeruk, 1 serai, garam & gula.",
+    langkah: [
+      "Cuci cumi perlahan tanpa memecahkan kantong tinta, potong cincin dan lumuri jeruk nipis sebentar.",
+      "Tumis bawang merah, bawang putih, jahe, serai, dan daun jeruk hingga harum.",
+      "Masukkan cabai iris dan tomat hijau, aduk sebentar.",
+      "Masukkan cumi bersama tintanya, beri garam dan gula, masak cepat 4-5 menit saja agar cumi tidak alot."
+    ]
+  },
+  {
+    nama: "Udang Saus Padang Pedas Manis",
+    kategori: "Ikan & Seafood",
+    waktu: "25 mnt",
+    ikon: "🦐",
+    bahan: ["udang", "seafood", "jagung", "saus"],
+    detailBahan: "400gr udang bersihkan punggungnya, 1 buah jagung manis potong (opsional), 1/2 bawang bombay, 5 cabai merah halus, 4 bawang merah halus, 3 bawang putih halus, 3 sdm saus sambal, 2 sdm saus tomat, 1 sdm saus tiram, 1 sdt maizena.",
+    langkah: [
+      "Tumis bawang bombay dan bumbu halus cabai bawang sampai wangi matang.",
+      "Masukkan saus sambal, saus tomat, saus tiram, garam, gula, dan 150ml air.",
+      "Masukkan jagung manis (jika pakai) hingga empuk, lalu masukkan udang dan masak hingga berubah warna kemerahan.",
+      "Tuang larutan maizena untuk mengentalkan saus, aduk rata lalu sajikan hangat."
+    ]
+  },
+
+  // --- SAYURAN & KUAH SEGAR ---
+  {
+    nama: "Sayur Asem Segar Rumahan",
+    kategori: "Sayuran",
+    waktu: "30 mnt",
+    ikon: "🥗",
+    bahan: ["sayur", "asem", "jagung", "labu", "kacang panjang", "melinjo"],
+    detailBahan: "1 buah jagung manis potong, 100gr labu siam, 1 ikat kacang panjang, 50gr melinjo & daunnya, 50gr kacang tanah, 3 buah asam jawa muda, 5 bawang merah, 3 cabai merah, 2 kemiri, 1/2 sdt terasi, lengkuas, daun salam, gula merah.",
+    langkah: [
+      "Didihkan 1.5 liter air, masukkan jagung, kacang tanah, melinjo, lengkuas, dan daun salam hingga empuk.",
+      "Haluskan bawang merah, cabai merah, kemiri, dan terasi, lalu masukkan langsung ke dalam panci rebusan.",
+      "Masukkan labu siam, kacang panjang, air perasan asam jawa, gula merah, dan garam.",
+      "Masak hingga semua sayuran empuk, masukkan daun melinjo terakhir, koreksi rasa asam manis segar."
+    ]
+  },
+  {
+    nama: "Sayur Bening Bayam Jagung Manis",
+    kategori: "Sayuran",
+    waktu: "15 mnt",
+    ikon: "🥬",
+    bahan: ["bayam", "jagung", "sayur", "bening", "kunci"],
+    detailBahan: "1 ikat besar bayam (petik daunnya), 1 buah jagung manis potong bulat, 4 bawang merah iris tipis, 2 cm temu kunci memarkan, 1 buah tomat potong, garam & gula pasir.",
+    langkah: [
+      "Didihkan 1 liter air bersama irisan bawang merah dan temu kunci hingga wangi.",
+      "Masukkan potongan jagung manis, rebus sampai empuk.",
+      "Bumbui dengan garam dan sedikit gula pasir.",
+      "Masukkan daun bayam dan tomat, masak cepat 2 menit saja agar bayam tetap hijau segar."
+    ]
+  },
+  {
+    nama: "Tumis Kangkung Terasi Bawang Putih",
+    kategori: "Sayuran",
+    waktu: "10 mnt",
+    ikon: "🌿",
+    bahan: ["kangkung", "sayur", "terasi", "tumis", "cah"],
+    detailBahan: "2 ikat kangkung siangi, 4 bawang putih cincang, 5 bawang merah iris, 5 cabai rawit iris, 1/2 sdt terasi bakar, 1 sdm saus tiram, garam, gula & sedikit air.",
+    langkah: [
+      "Panaskan minyak dengan api besar, tumis bawang putih, bawang merah, cabai, dan terasi hingga harum.",
+      "Masukkan kangkung sekaligus, aduk cepat agar layu merata dan warna tetap hijau cerah.",
+      "Tambahkan saus tiram, garam, sedikit gula, dan 3 sdm air.",
+      "Masak sebentar saja (2-3 menit) lalu segera angkat."
+    ]
+  },
+  {
+    nama: "Capcay Kuah Sayuran Bakso",
+    kategori: "Sayuran",
+    waktu: "20 mnt",
+    ikon: "🥦",
+    bahan: ["capcay", "wortel", "brokoli", "sawi", "kembang kol", "bakso", "sayur"],
+    detailBahan: "1 wortel iris serong, 100gr kembang kol/brokoli, 1 ikat sawi putih/caisim, 5 butir bakso iris, 1 butir telur (opsional), 4 bawang putih geprek, 1/2 bawang bombay, 2 sdm saus tiram, 1 sdt maizena, lada & garam.",
+    langkah: [
+      "Tumis bawang putih dan bawang bombay hingga harum, masukkan potongan bakso.",
+      "Masukkan wortel dan kembang kol bersama 250ml air, masak hingga setengah empuk.",
+      "Tambahkan sawi, saus tiram, garam, gula, dan lada bubuk.",
+      "Tuang larutan maizena agar kuah sedikit kental mengkilap, aduk rata lalu sajikan panas."
+    ]
+  },
+  {
+    nama: "Sayur Lodeh Nangka Muda & Terong",
+    kategori: "Sayuran",
+    waktu: "35 mnt",
+    ikon: "🍆",
+    bahan: ["lodeh", "terong", "nangka", "labu", "kacang panjang", "santan", "sayur"],
+    detailBahan: "200gr nangka muda/labu siam, 1 terong ungu potong, 1 ikat kacang panjang, 100gr tempe potong dadu, 700ml santan, 6 bawang merah, 3 bawang putih, 3 kemiri, 1/2 sdt ketumbar, 3 cabai hijau iris, lengkuas & daun salam.",
+    langkah: [
+      "Haluskan bawang merah, bawang putih, kemiri, dan ketumbar.",
+      "Rebus nangka muda/labu dan tempe bersama bumbu halus, lengkuas, dan daun salam dalam sedikit air hingga empuk.",
+      "Tuang santan, masukkan terong, kacang panjang, cabai hijau, garam, dan gula merah.",
+      "Masak dengan api sedang sambil sesekali diaduk sampai sayur empuk dan kuah gurih."
+    ]
+  },
+  {
+    nama: "Sop Ayam Sayuran Segar",
+    kategori: "Sayuran",
+    waktu: "35 mnt",
+    ikon: "🥣",
+    bahan: ["sop", "sup", "ayam", "wortel", "kentang", "buncis", "kol", "sayur"],
+    detailBahan: "300gr ayam potong kecil, 2 wortel, 2 kentang, 100gr buncis, sedikit kol, 4 bawang putih halus, 1/4 sdt pala bubuk, 1/2 sdt lada, daun bawang, seledri, bawang goreng & garam.",
+    langkah: [
+      "Rebus ayam dalam 1.2 liter air hingga mendidih dan keluar kaldu gurih.",
+      "Tumis bawang putih halus hingga wangi, lalu masukkan ke dalam panci kuah sop.",
+      "Masukkan kentang dan wortel sampai hampir empuk, disusul buncis dan kol.",
+      "Beri garam, gula, lada, pala bubuk, irisan daun bawang, dan seledri. Sajikan dengan taburan bawang goreng."
+    ]
+  },
+
+  // --- KENTANG, TERONG & PELENGKAP ---
+  {
+    nama: "Perkedel Kentang Daging Cincang",
+    kategori: "Sayuran",
+    waktu: "30 mnt",
+    ikon: "🥔",
+    bahan: ["kentang", "daging", "telur", "perkedel"],
+    detailBahan: "500gr kentang, 50gr daging sapi/ayam cincang, 1 telur kocok lepas, 3 sdm bawang merah goreng, 1/4 sdt pala bubuk, 2 batang seledri iris halus, garam & lada.",
+    langkah: [
+      "Kupas kentang, potong-potong lalu goreng hingga matang (jangan direbus agar tidak lembek). Haluskan selagi hangat.",
+      "Campurkan kentang halus dengan daging cincang tumis, bawang goreng, seledri, pala, garam, dan lada.",
+      "Bentuk bulat pipih, lalu celupkan ke dalam kocokan telur.",
+      "Goreng dalam minyak panas hingga kuning kecokelatan."
+    ]
+  },
+  {
+    nama: "Sambal Goreng Kentang Ati Ampela",
+    kategori: "Ayam",
+    waktu: "35 mnt",
+    ikon: "🌶️",
+    bahan: ["kentang", "ati", "ampela", "petai", "sambal goreng"],
+    detailBahan: "500gr kentang potong dadu, 4 pasang ati ampela (rebus & potong dadu), 8 cabai merah, 5 bawang merah, 3 bawang putih, 3 kemiri, 1 santan instan kecil, lengkuas, daun salam, serai, gula merah & garam.",
+    langkah: [
+      "Goreng potongan kentang hingga matang berkulit, goreng juga ati ampela sebentar.",
+      "Tumis bumbu halus cabai, bawang, dan kemiri bersama daun salam, lengkuas, dan serai sampai wangi.",
+      "Tuang sedikit air dan santan, beri garam, gula merah, dan kaldu.",
+      "Masukkan ati ampela dan kentang goreng, aduk hingga bumbu mengering meresap."
+    ]
+  },
+  {
+    nama: "Terong Balado Teri Medan",
+    kategori: "Sayuran",
+    waktu: "20 mnt",
+    ikon: "🍆",
+    bahan: ["terong", "teri", "cabai", "balado"],
+    detailBahan: "3 buah terong ungu belah dan potong, 50gr teri medan goreng kering, 8 cabai merah keriting, 4 cabai rawit, 5 bawang merah, 2 bawang putih, 1 tomat, garam & gula.",
+    langkah: [
+      "Goreng potongan terong dalam minyak panas hingga layu matang, tiriskan.",
+      "Ulek kasar cabai, bawang merah, bawang putih, dan tomat, lalu tumis hingga harum matang.",
+      "Bumbui dengan garam dan sedikit gula pasir.",
+      "Masukkan terong goreng dan teri medan goreng, aduk rata lalu segera sajikan."
+    ]
+  },
+
+  // --- NASI & MI ---
+  {
+    nama: "Nasi Goreng Kampung Terasi",
+    kategori: "Nasi & Mi",
+    waktu: "15 mnt",
+    ikon: "🍚",
+    bahan: ["nasi", "telur", "terasi", "kecap"],
+    detailBahan: "2 piring nasi putih dingin, 2 butir telur, 5 bawang merah, 3 bawang putih, 5 cabai rawit/merah, 1/2 sdt terasi bakar, 2 sdm kecap manis, kol/sawi iris, garam & kaldu.",
+    langkah: [
+      "Ulek kasar bawang merah, bawang putih, cabai, dan terasi.",
+      "Tumis bumbu halus sampai harum, sisihkan ke pinggir wajan lalu masukkan telur dan buat orak-arik.",
+      "Masukkan nasi putih, aduk dengan api besar agar nasi beraroma harum smokey.",
+      "Tambahkan kecap manis, irisan sayur, garam, dan kaldu, aduk merata lalu sajikan dengan kerupuk."
+    ]
+  },
+  {
+    nama: "Mie Goreng Jawa Tek-Tek",
+    kategori: "Nasi & Mi",
+    waktu: "20 mnt",
+    ikon: "🍜",
+    bahan: ["mie", "mi", "telur", "kol", "sawi", "ayam", "kecap"],
+    detailBahan: "2 keping mie telur rebus setengah matang, 2 butir telur, 100gr kol & sawi hijau, 100gr ayam suwir/bakso, 4 bawang putih, 4 bawang merah, 3 kemiri sangrai, 3 sdm kecap manis, 1 sdm saus tiram, lada & garam.",
+    langkah: [
+      "Haluskan bawang merah, bawang putih, kemiri, dan lada butiran.",
+      "Tumis bumbu halus hingga harum, masukkan telur dan aduk orak-arik.",
+      "Masukkan ayam/bakso, kol, sawi, dan sedikit air, masak sampai sayur agak layu.",
+      "Masukkan mie telur, kecap manis, saus tiram, dan garam, aduk rata dengan api sedang sampai bumbu meresap."
+    ]
+  },
+  {
+    nama: "Bihun Goreng Sayur Bakso",
+    kategori: "Nasi & Mi",
+    waktu: "20 mnt",
+    ikon: "🍝",
+    bahan: ["bihun", "mi", "mie", "bakso", "wortel", "sawi", "telur"],
+    detailBahan: "1 bungkus bihun jagung (rendam air hangat sampai lentur), 5 butir bakso iris, 1 wortel serut, 1 ikat sawi hijau, 1 butir telur, 4 bawang putih, 3 bawang merah, 2 kemiri, 2 sdm kecap manis, 1 sdm saus tiram, lada & garam.",
+    langkah: [
+      "Aduk bihun yang sudah ditiriskan dengan 1 sdm kecap manis dan 1 sdm minyak goreng agar tidak lengket.",
+      "Tumis bumbu halus bawang merah, bawang putih, dan kemiri sampai wangi, lalu buat telur orak-arik.",
+      "Masukkan bakso, wortel, dan sawi hijau, aduk hingga layu.",
+      "Masukkan bihun, tambahkan sisa kecap manis, saus tiram, garam, dan lada, aduk terus hingga matang merata."
     ]
   }
 ];
 
-
 /* =========================================
-   GENERATOR RESEP OTOMATIS (BAHASA NUSANTARA)
+   GENERATOR RESEP OTOMATIS (FALLBACK)
 ========================================= */
-function kapitalisasiKata(str) {
+function kapitalisasiKata(str){
   return str.replace(/\b\w/g, c => c.toUpperCase());
 }
 
-function generasikanResepNusantara(bahanInput) {
-  const kata = bahanInput.toLowerCase().replace(/masak|resep|cara/g, "").trim();
-  const namaBahan = kapitalisasiKata(kata);
-  
+function generasikanResepNusantara(kataBersih){
+  const namaBahan = kapitalisasiKata(kataBersih);
   return [
     {
       nama: `Tumis ${namaBahan} Saus Tiram Bawang Putih`,
-      gambar: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80",
-      detailBahan: `300gr ${kata}, 4 siung bawang putih (cincang), 1/2 bawang bombay, 2 sdm saus tiram, 1 sdm kecap manis, garam, lada & minyak secukupnya.`,
+      kategori: "Ide Otomatis",
+      waktu: "20 mnt",
+      ikon: "✨",
+      isAuto: true,
+      detailBahan: `300gr ${kataBersih}, 4 siung bawang putih cincang, 1/2 bawang bombay, 2 sdm saus tiram, 1 sdm kecap manis, cabai iris (opsional), garam, lada & minyak secukupnya.`,
       langkah: [
-        `Bersihkan dan potong-potong ${kata} sesuai selera.`,
+        `Bersihkan dan potong-potong ${kataBersih} sesuai selera.`,
         "Panaskan sedikit minyak, tumis bawang putih cincang dan bawang bombay hingga harum.",
-        `Masukkan potongan ${kata}, aduk rata bersama tumisan bumbu.`,
+        `Masukkan potongan ${kataBersih}, aduk rata bersama tumisan bumbu.`,
         "Tambahkan saus tiram, kecap manis, garam, lada bubuk, dan sedikit air.",
         "Masak hingga bumbu meresap gurih dan matang sempurna."
       ]
     },
     {
       nama: `${namaBahan} Balado Pedas Manis Rumahan`,
-      gambar: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80",
-      detailBahan: `300gr ${kata}, 8 cabai merah keriting, 5 cabai rawit, 5 siung bawang merah, 2 siung bawang putih, 1 buah tomat, garam & gula pasir.`,
+      kategori: "Ide Otomatis",
+      waktu: "25 mnt",
+      ikon: "🌶️",
+      isAuto: true,
+      detailBahan: `300gr ${kataBersih}, 8 cabai merah keriting, 5 cabai rawit, 5 bawang merah, 2 bawang putih, 1 buah tomat, 2 daun jeruk, garam & gula pasir.`,
       langkah: [
-        `Goreng atau tumis sebentar ${kata} hingga setengah matang, lalu tiriskan.`,
-        "Ulek atau haluskan cabai merah, cabai rawit, bawang merah, bawang putih, dan tomat.",
-        "Tumis bumbu halus balado dengan minyak secukupnya hingga wangi dan matang.",
+        `Goreng atau tumis sebentar ${kataBersih} hingga setengah matang, lalu tiriskan.`,
+        "Ulek kasar cabai merah, cabai rawit, bawang merah, bawang putih, dan tomat.",
+        "Tumis bumbu halus balado bersama daun jeruk hingga wangi dan matang.",
         "Bumbui dengan garam, gula pasir, dan sedikit kaldu penyedap.",
-        `Masukkan ${kata}, aduk rata hingga terselimuti bumbu balado merata.`
+        `Masukkan ${kataBersih}, aduk rata hingga terselimuti bumbu balado merata.`
       ]
     }
   ];
 }
 
-
 /* =========================================
-   FUNGSI PENCARIAN MASAKAN
+   PENCARIAN & FILTER RESEP
 ========================================= */
-function cariMasakan(){
+let hasilTerakhir = [];
+
+function getBannerClass(resep){
+  if(resep.isAuto) return "cat-auto";
+  if(resep.kategori === "Sayuran") return "cat-sayur";
+  if(resep.kategori === "Ikan & Seafood") return "cat-ikan";
+  if(resep.kategori === "Daging") return "cat-daging";
+  if(resep.kategori === "Telur") return "cat-telur";
+  if(resep.kategori === "Nasi & Mi") return "cat-nasi";
+  return "";
+}
+
+function setActiveChip(btnEl){
+  document.querySelectorAll("#kategoriChips .chip").forEach(c => c.classList.remove("active"));
+  if(btnEl) btnEl.classList.add("active");
+}
+
+function tampilkanSemuaResep(){
   const inputEl = document.getElementById("bahanInput");
-  const box = document.getElementById("hasilMasakan");
-  if(!inputEl || !box) return;
+  if(inputEl) inputEl.value = "";
+  const firstChip = document.querySelector("#kategoriChips .chip");
+  setActiveChip(firstChip);
+  renderHasilResep(resepMaster, `Menampilkan semua ${resepMaster.length} resep Nusantara pilihan.`);
+}
 
-  const rawInput = inputEl.value.trim().toLowerCase();
+function filterKategori(kategori, btnEl){
+  const inputEl = document.getElementById("bahanInput");
+  if(inputEl) inputEl.value = "";
+  setActiveChip(btnEl);
 
-  if(!rawInput){
-    alert("Masukkan bahan terlebih dahulu 😊");
+  if(kategori === "Semua"){
+    renderHasilResep(resepMaster, `Menampilkan semua ${resepMaster.length} resep Nusantara pilihan.`);
     return;
   }
 
-  const cleanedInput = rawInput.replace(/masak|resep|cara/g, "").trim();
-
-  // Cari dari Database Lokal Nusantara
-  let hasil = resepMaster.filter(r => {
-    if (!r || !Array.isArray(r.bahan)) return false;
-    const cocokBahan = r.bahan.some(b => b.toLowerCase().includes(cleanedInput));
-    const cocokNama = r.nama.toLowerCase().includes(cleanedInput);
-    return cocokBahan || cocokNama;
-  });
-
-  // Jika tidak ditemukan di database, racik resep Nusantara otomatis
-  if (hasil.length === 0) {
-    hasil = generasikanResepNusantara(cleanedInput);
-  }
-
-  renderHasilResep(hasil);
+  const hasil = resepMaster.filter(r => r.kategori === kategori);
+  renderHasilResep(hasil, `Menampilkan ${hasil.length} resep kategori ${kategori}.`);
 }
 
-function renderHasilResep(daftarResep) {
+function cariMasakan(){
+  const inputEl = document.getElementById("bahanInput");
+  if(!inputEl) return;
+
+  const rawInput = inputEl.value.trim().toLowerCase();
+  if(!rawInput){
+    showToast("Ketik bahan terlebih dahulu, Bu 😊");
+    inputEl.focus();
+    return;
+  }
+
+  const cleanedInput = rawInput
+    .replace(/\b(masak|resep|cara|bikin|buat|masakan)\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if(!cleanedInput){
+    showToast("Masukkan nama bahan atau masakan, misal: ayam, tempe, bayam.");
+    return;
+  }
+
+  setActiveChip(null);
+
+  let hasil = resepMaster.filter(r => {
+    const teks = (r.nama + " " + r.kategori + " " + r.bahan.join(" ") + " " + r.detailBahan).toLowerCase();
+    return teks.includes(cleanedInput);
+  });
+
+  if(hasil.length === 0){
+    const kataKunci = cleanedInput.split(/[\s,]+/).filter(k => k.length >= 2);
+    if(kataKunci.length > 1){
+      hasil = resepMaster.filter(r => {
+        const teks = (r.nama + " " + r.kategori + " " + r.bahan.join(" ") + " " + r.detailBahan).toLowerCase();
+        return kataKunci.some(k => teks.includes(k));
+      });
+    }
+  }
+
+  if(hasil.length === 0){
+    hasil = generasikanResepNusantara(cleanedInput);
+    renderHasilResep(hasil, `Bahan "${cleanedInput}" belum ada di buku resep utama — ini 2 ide racikan otomatis:`);
+  } else {
+    renderHasilResep(hasil, `Ditemukan ${hasil.length} resep untuk "${cleanedInput}":`);
+  }
+}
+
+function renderHasilResep(daftarResep, infoText){
+  hasilTerakhir = daftarResep;
+  const infoEl = document.getElementById("infoHasil");
   const box = document.getElementById("hasilMasakan");
+  if(infoEl) infoEl.textContent = infoText || "";
   if(!box) return;
 
-  box.innerHTML = daftarResep.map(r => {
-    const namaClean = (r.nama || "").replace(/'/g, "\\'");
-    
-    let langkahHtml = "";
-    if(Array.isArray(r.langkah)){
-      langkahHtml = `<ol>` + r.langkah.map(l => `<li>${l}</li>`).join("") + `</ol>`;
-    } else {
-      langkahHtml = `<p>${r.cara || ""}</p>`;
-    }
-
-    const imgHtml = r.gambar ? `<img src="${r.gambar}" alt="${r.nama}" loading="lazy">` : '';
+  box.innerHTML = daftarResep.map((r, idx) => {
+    const langkahHtml = Array.isArray(r.langkah)
+      ? `<ol>` + r.langkah.map(l => `<li>${escapeHtml(l)}</li>`).join("") + `</ol>`
+      : `<p>${escapeHtml(r.cara || "")}</p>`;
 
     return `
       <div class="recipe">
         <div>
-          ${imgHtml}
-          <h3>🍽️ ${r.nama}</h3>
-          <p><b>Bahan-bahan:</b> ${r.detailBahan || ""}</p>
-          <p><b>Langkah Memasak:</b></p>
-          ${langkahHtml}
+          <div class="recipe-banner ${getBannerClass(r)}">
+            <span class="recipe-emoji">${escapeHtml(r.ikon || "🍽️")}</span>
+            <div class="recipe-badges">
+              <span class="badge">${escapeHtml(r.kategori || "Nusantara")}</span>
+              <span class="badge">⏱ ${escapeHtml(r.waktu || "20 mnt")}</span>
+            </div>
+          </div>
+          <div class="recipe-body">
+            <h3>${escapeHtml(r.nama)}</h3>
+            <p><b>Bahan-bahan:</b> ${escapeHtml(r.detailBahan || "")}</p>
+            <p><b>Langkah Memasak:</b></p>
+            ${langkahHtml}
+          </div>
         </div>
-        <button onclick="tambahMenu('${namaClean}')">
-          ❤ Simpan ke Menu Mingguan
-        </button>
+        <div class="recipe-footer">
+          <button onclick="tambahMenuByIndex(${idx})">
+            ❤ Simpan ke Menu Mingguan
+          </button>
+        </div>
       </div>
     `;
   }).join("");
 }
 
-
 /* =========================================
    MENU MINGGUAN
 ========================================= */
 const hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
+
+function getHariIni(){
+  const today = new Date().getDay();
+  return hari[today === 0 ? 6 : today - 1];
+}
+
+function initPilihHari(){
+  const sel = document.getElementById("pilihHariSimpan");
+  if(!sel) return;
+  const hariIni = getHariIni();
+  sel.innerHTML = hari.map(h =>
+    `<option value="${h}" ${h === hariIni ? "selected" : ""}>${h}${h === hariIni ? " (Hari ini)" : ""}</option>`
+  ).join("");
+}
 
 function tampilMenu(){
   const data = safeGetStorage("menuDapurku", {});
@@ -790,11 +1662,11 @@ function tampilMenu(){
 
   container.innerHTML = hari.map(h => `
     <div style="margin-bottom:12px">
-      <b>${h}</b>
+      <b>${h}${h === getHariIni() ? " ⭐" : ""}</b>
       <input
-        value="${data[h] ? String(data[h]).replace(/"/g, '&quot;') : ""}"
+        value="${escapeHtml(data[h] || "")}"
         placeholder="Contoh: Orek Tempe + Sayur Bening"
-        onchange="simpanMenu('${h}', this.value)"
+        oninput="simpanMenu('${h}', this.value)"
       >
     </div>
   `).join("");
@@ -806,36 +1678,48 @@ function simpanMenu(hariName, nama){
   safeSetStorage("menuDapurku", data);
 }
 
-function tambahMenu(nama){
-  const data = safeGetStorage("menuDapurku", {});
-  const today = new Date().getDay();
-  const index = today === 0 ? 6 : today - 1;
+function tambahMenuByIndex(idx){
+  const resep = hasilTerakhir[idx];
+  if(!resep) return;
 
-  data[hari[index]] = nama;
+  const sel = document.getElementById("pilihHariSimpan");
+  const targetHari = sel ? sel.value : getHariIni();
+
+  const data = safeGetStorage("menuDapurku", {});
+  data[targetHari] = resep.nama;
   safeSetStorage("menuDapurku", data);
 
-  alert(`❤️️ ${nama} berhasil disimpan sebagai menu hari ${hari[index]}`);
   tampilMenu();
+  showToast(`❤ "${resep.nama}" disimpan ke menu hari ${targetHari}`);
 }
 
-
 /* =========================================
-   BELANJA & STOK & BUDGET
+   DAFTAR BELANJA (CENTANG TERSIMPAN)
 ========================================= */
+function getBelanjaData(){
+  const raw = safeGetStorage("belanjaDapurku", []);
+  if(!Array.isArray(raw)) return [];
+  return raw.map(item =>
+    typeof item === "string"
+      ? { nama: item, selesai: false }
+      : { nama: String(item?.nama || ""), selesai: Boolean(item?.selesai) }
+  ).filter(item => item.nama.trim() !== "");
+}
+
 function tampilBelanja(){
-  const data = safeGetStorage("belanjaDapurku", []);
+  const data = getBelanjaData();
   const box = document.getElementById("daftarBelanja");
   if(!box) return;
 
-  box.innerHTML = Array.isArray(data) && data.length > 0
+  box.innerHTML = data.length > 0
     ? data.map((x, i) => `
-      <div class="list-item">
-        <input type="checkbox">
-        <span>${x}</span>
-        <button class="delete" onclick="hapusBelanja(${i})">×</button>
+      <div class="list-item ${x.selesai ? "checked" : ""}">
+        <input type="checkbox" ${x.selesai ? "checked" : ""} onchange="toggleBelanja(${i})">
+        <span>${escapeHtml(x.nama)}</span>
+        <button class="delete" onclick="hapusBelanja(${i})" aria-label="Hapus">×</button>
       </div>
     `).join("")
-    : "<p>Belum ada daftar belanja.</p>";
+    : `<p class="empty-msg">Belum ada daftar belanja.</p>`;
 }
 
 function tambahBelanja(){
@@ -844,22 +1728,46 @@ function tambahBelanja(){
   const nilai = input.value.trim();
   if(!nilai) return;
 
-  const data = safeGetStorage("belanjaDapurku", []);
-  data.push(nilai);
+  const data = getBelanjaData();
+  data.push({ nama: nilai, selesai: false });
   safeSetStorage("belanjaDapurku", data);
   input.value = "";
   tampilBelanja();
 }
 
+function toggleBelanja(i){
+  const data = getBelanjaData();
+  if(data[i]){
+    data[i].selesai = !data[i].selesai;
+    safeSetStorage("belanjaDapurku", data);
+    tampilBelanja();
+  }
+}
+
 function hapusBelanja(i){
-  const data = safeGetStorage("belanjaDapurku", []);
-  if(Array.isArray(data) && i >= 0 && i < data.length){
+  const data = getBelanjaData();
+  if(i >= 0 && i < data.length){
     data.splice(i, 1);
     safeSetStorage("belanjaDapurku", data);
   }
   tampilBelanja();
 }
 
+function bersihkanBelanjaSelesai(){
+  const data = getBelanjaData();
+  const sisa = data.filter(x => !x.selesai);
+  if(sisa.length === data.length){
+    showToast("Belum ada item yang dicentang.");
+    return;
+  }
+  safeSetStorage("belanjaDapurku", sisa);
+  tampilBelanja();
+  showToast("Item yang sudah dicentang dibersihkan.");
+}
+
+/* =========================================
+   STOK DAPUR
+========================================= */
 function tampilStok(){
   const data = safeGetStorage("stokDapurku", []);
   const box = document.getElementById("daftarStok");
@@ -868,11 +1776,11 @@ function tampilStok(){
   box.innerHTML = Array.isArray(data) && data.length > 0
     ? data.map((x, i) => `
       <div class="list-item">
-        <span>📦 ${x}</span>
-        <button class="delete" onclick="hapusStok(${i})">×</button>
+        <span>📦 ${escapeHtml(x)}</span>
+        <button class="delete" onclick="hapusStok(${i})" aria-label="Hapus">×</button>
       </div>
     `).join("")
-    : "<p>Belum ada stok dapur.</p>";
+    : `<p class="empty-msg">Belum ada stok dapur tercatat.</p>`;
 }
 
 function tambahStok(){
@@ -897,6 +1805,9 @@ function hapusStok(i){
   tampilStok();
 }
 
+/* =========================================
+   KALKULATOR BELANJA
+========================================= */
 function tampilHarga(){
   const data = safeGetStorage("hargaDapurku", []);
   const box = document.getElementById("daftarHarga");
@@ -905,19 +1816,23 @@ function tampilHarga(){
 
   let total = 0;
 
-  box.innerHTML = Array.isArray(data) ? data.map((x, i) => {
-    const val = Number(x.harga) || 0;
-    total += val;
-    return `
-    <div class="list-item">
-      <span>
-        ${x.nama || "Bahan"}<br>
-        <small>Rp${val.toLocaleString("id-ID")}</small>
-      </span>
-      <button class="delete" onclick="hapusHarga(${i})">×</button>
-    </div>
-    `;
-  }).join("") : "";
+  if(Array.isArray(data) && data.length > 0){
+    box.innerHTML = data.map((x, i) => {
+      const val = Number(x.harga) || 0;
+      total += val;
+      return `
+        <div class="list-item">
+          <span>
+            <b>${escapeHtml(x.nama || "Bahan")}</b><br>
+            <small>Rp${val.toLocaleString("id-ID")}</small>
+          </span>
+          <button class="delete" onclick="hapusHarga(${i})" aria-label="Hapus">×</button>
+        </div>
+      `;
+    }).join("");
+  } else {
+    box.innerHTML = `<p class="empty-msg">Belum ada catatan pengeluaran belanja.</p>`;
+  }
 
   totalEl.textContent = "Rp" + total.toLocaleString("id-ID");
 }
@@ -931,7 +1846,7 @@ function tambahHarga(){
   const harga = Number(hargaEl.value);
 
   if(!nama || isNaN(harga) || harga <= 0){
-    alert("Lengkapi nama bahan dan nominal harga yang valid.");
+    showToast("Lengkapi nama bahan dan nominal harga yang valid.");
     return;
   }
 
@@ -941,6 +1856,7 @@ function tambahHarga(){
 
   namaEl.value = "";
   hargaEl.value = "";
+  namaEl.focus();
   tampilHarga();
 }
 
@@ -953,77 +1869,135 @@ function hapusHarga(i){
   tampilHarga();
 }
 
+function resetHarga(){
+  const data = safeGetStorage("hargaDapurku", []);
+  if(!Array.isArray(data) || data.length === 0) return;
+  if(confirm("Hapus semua catatan hitungan belanja?")){
+    safeSetStorage("hargaDapurku", []);
+    tampilHarga();
+    showToast("Daftar hitungan belanja direset.");
+  }
+}
 
 /* =========================================
-   TIMER
+   TIMER DAPUR (AKURAT TIMESTAMP + ALARM BIP)
 ========================================= */
 let timerInterval = null;
-let waktu = 0;
+let endTime = 0;
+let audioCtx = null;
+
+function siapkanAudio(){
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) return;
+    if(!audioCtx) audioCtx = new AudioCtx();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+  } catch (e) {}
+}
+
+function bunyiAlarm(){
+  try {
+    siapkanAudio();
+    if(!audioCtx) return;
+    [0, 0.35, 0.7, 1.05].forEach(delay => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.35, audioCtx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + delay + 0.25);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + 0.26);
+    });
+  } catch (e) {}
+}
+
+function setPresetTimer(menit){
+  const inputMenit = document.getElementById("menit");
+  if(inputMenit){
+    inputMenit.value = menit;
+    mulaiTimer();
+  }
+}
 
 function mulaiTimer(){
   const inputMenit = document.getElementById("menit");
   if(!inputMenit) return;
 
   const menit = Number(inputMenit.value);
-  if(!menit || menit < 1){
-    alert("Masukkan waktu dalam menit (minimal 1 menit).");
+  if(!menit || menit <= 0){
+    showToast("Masukkan waktu yang valid (contoh: 5 atau 0.5).");
     return;
   }
 
+  siapkanAudio();
   clearInterval(timerInterval);
-  waktu = Math.floor(menit * 60);
+  endTime = Date.now() + Math.round(menit * 60 * 1000);
   updateTimer();
 
   timerInterval = setInterval(() => {
-    waktu--;
-    updateTimer();
-
-    if(waktu <= 0){
+    const sisa = Math.ceil((endTime - Date.now()) / 1000);
+    if(sisa <= 0){
       clearInterval(timerInterval);
-      alert("🔔 Waktu memasak selesai!");
+      timerInterval = null;
       const display = document.getElementById("timerDisplay");
       if(display) display.textContent = "00:00";
+      bunyiAlarm();
+      setTimeout(() => alert("🔔 Waktu memasak selesai!"), 60);
+    } else {
+      updateTimer();
     }
-  }, 1000);
+  }, 400);
 }
 
 function updateTimer(){
-  const m = Math.floor(waktu / 60).toString().padStart(2, "0");
-  const s = (waktu % 60).toString().padStart(2, "0");
+  const sisa = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+  const m = Math.floor(sisa / 60).toString().padStart(2, "0");
+  const s = (sisa % 60).toString().padStart(2, "0");
   const display = document.getElementById("timerDisplay");
-  if(display){
-    display.textContent = `${m}:${s}`;
-  }
+  if(display) display.textContent = `${m}:${s}`;
 }
 
 function stopTimer(){
   clearInterval(timerInterval);
-  waktu = 0;
+  timerInterval = null;
+  endTime = 0;
   const display = document.getElementById("timerDisplay");
-  if(display){
-    display.textContent = "00:00";
+  if(display) display.textContent = "00:00";
+}
+
+/* =========================================
+   INIT & KEYBOARD SHORTCUTS
+========================================= */
+function bindEnter(id, callback){
+  const el = document.getElementById(id);
+  if(el){
+    el.addEventListener("keydown", e => {
+      if(e.key === "Enter") callback();
+    });
   }
 }
 
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape") closeReadme();
+});
 
-/* =========================================
-   INIT
-========================================= */
 document.addEventListener("DOMContentLoaded", () => {
   initVisitorCounter();
+  initPilihHari();
   tampilMenu();
   tampilBelanja();
   tampilStok();
   tampilHarga();
 
-  const bahanInput = document.getElementById("bahanInput");
-  if(bahanInput){
-    bahanInput.addEventListener("keydown", (e) => {
-      if(e.key === "Enter") cariMasakan();
-    });
-  }
+  bindEnter("bahanInput", cariMasakan);
+  bindEnter("belanjaInput", tambahBelanja);
+  bindEnter("stokInput", tambahStok);
+  bindEnter("nilaiHarga", tambahHarga);
+  bindEnter("menit", mulaiTimer);
 });
-
 </script>
 
 </body>
